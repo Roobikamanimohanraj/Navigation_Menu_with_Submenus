@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Navigation Menu</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f0f0f0;
+        padding: 50px;
+      }
+
+      /* Menu container */
+      .menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex; /* horizontal menu */
+        background: #333;
+        border-radius: 8px;
+      }
+
+      /* Main menu items */
+      .menu > li {
+        position: relative; /* for submenu positioning */
+      }
+
+      .menu > li > a {
+        display: block;
+        padding: 15px 20px;
+        color: white;
+        text-decoration: none;
+        transition: background 0.3s;
+      }
+
+      .menu > li > a:hover {
+        background: #555;
+      }
+
+      /* Submenu */
+      .submenu {
+        position: absolute;
+        top: 100%; /* below main menu */
+        left: 0;
+        background: #444;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: none; /* hide by default */
+        min-width: 150px;
+        border-radius: 0 0 8px 8px;
+      }
+
+      .submenu li a {
+        display: block;
+        padding: 10px 15px;
+        color: white;
+        text-decoration: none;
+        transition: background 0.3s;
+      }
+
+      .submenu li a:hover {
+        background: #666;
+      }
+
+      /* Show submenu on hover */
+      .menu li:hover .submenu {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <ul class="menu">
+      <li><a href="#">Home</a></li>
+      <li>
+        <a href="#">Services</a>
+        <ul class="submenu">
+          <li><a href="#">Web Design</a></li>
+          <li><a href="#">SEO</a></li>
+          <li><a href="#">Marketing</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#">Products</a>
+        <ul class="submenu">
+          <li><a href="#">Laptops</a></li>
+          <li><a href="#">Phones</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </body>
+</html>
